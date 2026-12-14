@@ -1,0 +1,323 @@
+{{define "dashboard"}}
+{{if .Flash}}<div class="flash {{if eq .Flash "File uploaded successfully."}}flash-success{{else if eq .Flash "Folder created."}}flash-success{{end}}" role="status"><span>{{.Flash}}</span><button type="button" class="flash-close" data-flash-dismiss aria-label="Dismiss">&times;</button></div>{{end}}
+
+{{if not .HasLinkedGitHubAccounts}}
+<section class="no-linked-account-state" aria-labelledby="link-account-title">
+  <div class="empty-state-icon" aria-hidden="true"><img src="/static/icons/gcs-upload.svg" alt="" width="30" height="30"></div>
+  <p class="supporting-copy">GitHub connection required</p>
+  <h1 id="link-account-title">Link a GitHub account to continue.</h1>
+  <p class="muted">Your GCS account is active, but no GitHub account is linked yet. Link one to load folders and enable upload, download, and folder operations.</p>
+  <a class="button button-primary" href="/settings">Link GitHub account</a>
+</section>
+{{else if not .SelectedRepository}}
+<section class="folders-view" aria-label="Folders">
+  <header class="content-heading">
+    <div>
+      <p class="kicker"><span>GCS</span>Workspace</p>
+      <h1>Folders</h1>
+      <p class="content-count"><span data-result-count>{{len .Repositories}}</span> total</p>
+    </div>
+    <button class="button button-primary" type="button" data-create-folder-open>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      New folder
+    </button>
+  </header>
+
+  <div class="list-toolbar">
+    <label class="search-field folder-file-search" for="file-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="file-search" type="search" placeholder="Filter folders…" autocomplete="off" data-file-search>
+    </label>
+    <label class="sort-field" for="folder-sort"><span>Sort</span>
+      <select id="folder-sort" data-sort>
+        <option value="name-asc" selected>Name (A–Z)</option>
+        <option value="name-desc">Name (Z–A)</option>
+      </select>
+    </label>
+    <div class="view-toggle" role="group" aria-label="Layout">
+      <button class="view-toggle-btn" type="button" data-view-toggle="list" aria-pressed="true" aria-label="List view" title="List view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>
+      </button>
+      <button class="view-toggle-btn" type="button" data-view-toggle="grid" aria-pressed="false" aria-label="Grid view" title="Grid view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  {{if .Repositories}}
+  <div class="file-list" data-file-list>
+    {{range .Repositories}}
+    <article class="file-row file-row-no-check" data-file-row data-file-name="{{.Name}}" data-file-path="" data-file-type="repo" data-repo-id="{{.ID}}">
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="/static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        <a class="file-name" href="/dashboard?repo={{urlquery .ID}}">{{.Name}}</a>
+        <p class="file-meta">{{if eq .Visibility "private"}}Private {{end}}File folder <time datetime="{{.CreatedAt.Format "2006-01-02"}}">{{if .CreatedAt.IsZero}}Just now{{else}}{{.CreatedAt.Format "02 Jan 2006"}}{{end}}</time></p>
+      </div>
+      <div class="file-actions">
+        <a class="file-action file-action-primary" href="/dashboard?repo={{urlquery .ID}}">Open</a>
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for {{.Name}}" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="{{.ID}}" data-item-path="" data-item-name="{{.Name}}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-root-folder" data-item-repository="{{.ID}}" data-item-name="{{.Name}}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            <form method="post" action="/api/repos/{{urlquery .ID}}/delete" data-confirm-name="{{.Name}}">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </article>
+    {{end}}
+  </div>
+  <div class="no-search-results" data-no-search-results hidden>No matching folders.</div>
+  {{else}}
+  <div class="empty-folders-state">
+    <div class="empty-folder-icon" aria-hidden="true"><img src="/static/icons/gcs-folder.svg" alt="" width="30" height="30"></div>
+    <strong>No folders yet</strong>
+    <p class="muted">Create a folder to start organizing your files.</p>
+    <button class="button button-primary" type="button" data-create-folder-open>New folder</button>
+  </div>
+  {{end}}
+</section>
+{{else}}
+<section class="file-folder-view" aria-label="Folder contents" data-upload-dropzone>
+  <header class="file-folder-header">
+    <p class="kicker"><span>GCS</span>Folder</p>
+    <div class="file-folder-titlebar">
+      <div class="file-folder-heading">
+        <a class="folder-back-link" href="/dashboard">Folders</a>
+        <span class="folder-back-separator" aria-hidden="true">/</span>
+        <h1>{{.SelectedRepository.Name}}</h1>
+      </div>
+      <div class="file-folder-primary">
+        <button class="button button-secondary button-sm" type="button" data-create-folder-open>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New folder</span>
+        </button>
+        <label class="button button-primary button-sm import-button" for="upload-file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 14.5v3.8A2.7 2.7 0 0 0 7.7 21h8.6a2.7 2.7 0 0 0 2.7-2.7v-3.8"/></svg>
+          <span>Import</span>
+        </label>
+        <div class="row-menu" data-row-menu>
+          <button class="button button-secondary button-sm row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="Folder actions" title="Folder actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="{{.SelectedRepository.ID}}" data-item-path="" data-item-name="{{.SelectedRepository.Name}}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share this folder
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            {{if .CurrentDirectory}}
+            <form method="post" action="/api/repos/{{urlquery .SelectedRepository.ID}}/folders/delete" data-confirm="Delete folder '{{.CurrentDirectory}}' and all of its files? This cannot be undone.">
+              <input type="hidden" name="path" value="{{.CurrentDirectory}}">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete this folder
+              </button>
+            </form>
+            {{else}}
+            <form method="post" action="/api/repos/{{urlquery .SelectedRepository.ID}}/delete" data-confirm-name="{{.SelectedRepository.Name}}">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+            {{end}}
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="file-folder-actions">
+      <label class="search-field folder-file-search" for="file-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="file-search" type="search" placeholder="Filter files &amp; folders…" autocomplete="off" data-file-search>
+      </label>
+      <label class="sort-field" for="file-sort"><span>Sort</span>
+        <select id="file-sort" data-sort>
+          <option value="name-asc" selected>Name (A–Z)</option>
+          <option value="name-desc">Name (Z–A)</option>
+          <option value="size-desc">Largest first</option>
+          <option value="size-asc">Smallest first</option>
+        </select>
+      </label>
+      <div class="view-toggle" role="group" aria-label="Layout">
+        <button class="view-toggle-btn" type="button" data-view-toggle="list" aria-pressed="true" aria-label="List view" title="List view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>
+        </button>
+        <button class="view-toggle-btn" type="button" data-view-toggle="grid" aria-pressed="false" aria-label="Grid view" title="Grid view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+        </button>
+      </div>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+      <label class="select-all-button button button-ghost button-sm"><input type="checkbox" data-select-all> <span>Select all</span></label>
+      <button class="button button-secondary button-sm" type="button" data-bulk-delete hidden>Delete selected</button>
+    </div>
+  </header>
+
+  <form method="post" action="/api/uploads" enctype="multipart/form-data" class="upload-form upload-form-hidden" data-upload-form data-chunk-size="{{.UploadChunkSize}}">
+    <input type="hidden" name="repository_id" value="{{.SelectedRepository.ID}}">
+    <input type="hidden" name="directory" value="{{.CurrentDirectory}}">
+    <input type="hidden" name="idempotency_key" value="">
+    <input id="upload-file" class="upload-input" name="file" type="file" multiple required>
+  </form>
+
+  {{/* Upload name conflict dialog — server-rendered, JS enhances. Works without JS via native POST fallback on the server side. */}}
+  <dialog class="upload-conflict-dialog dialog-base" data-upload-conflict aria-labelledby="upload-conflict-title">
+    <div class="dialog-form">
+      <div class="dialog-heading">
+        <p class="supporting-copy">Name already taken</p>
+        <h2 id="upload-conflict-title">&ldquo;<span data-conflict-name></span>&rdquo; already exists in this folder.</h2>
+        <p class="muted">Nothing has been uploaded yet. Overwriting replaces the stored file.</p>
+      </div>
+      <div class="dialog-field" data-conflict-rename-wrap hidden>
+        <label for="upload-conflict-rename">New name</label>
+        <input id="upload-conflict-rename" type="text" autocomplete="off" maxlength="255" data-conflict-rename>
+      </div>
+      <div class="dialog-actions-stacked" data-conflict-menu>
+        <button type="button" class="button button-secondary" data-conflict-skip>Skip this file</button>
+        <button type="button" class="button button-secondary" data-conflict-overwrite>Overwrite existing</button>
+        <button type="button" class="button button-secondary" data-conflict-rename-open>Rename&hellip;</button>
+        <button type="button" class="button button-ghost" data-conflict-cancel>Cancel all uploads</button>
+      </div>
+      <div class="dialog-actions" data-conflict-rename-actions hidden>
+        <button type="button" class="button button-secondary" data-conflict-rename-back>Back</button>
+        <button type="button" class="button button-primary" data-conflict-rename-go>Upload with new name</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="file-folder-list-heading">
+    <div>
+      <span class="file-folder-count" data-result-count>{{len .RepositoryEntries}}</span>
+      <span class="file-folder-count-label">items</span>
+    </div>
+    {{if .CurrentDirectory}}<span class="folder-location">{{.CurrentDirectory}}</span>{{end}}
+  </div>
+
+  {{if .RepositoryEntries}}
+  <div class="file-list" data-file-list data-upload-dropzone data-total="{{.RepositoryEntriesTotal}}" data-has-more="{{.RepositoryEntriesHasMore}}">
+    {{range .RepositoryEntries}}
+    <article class="file-row" data-file-row data-file-name="{{.Name}}" data-file-path="{{.Path}}" data-file-type="{{.Type}}" data-file-size="{{.Size}}">
+      <label class="file-check" aria-label="Select {{.Name}}"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon{{if eq .Type "dir"}} folder-icon{{end}}" aria-hidden="true"><img src="{{if eq .Type "dir"}}/static/icons/gcs-folder.svg{{else}}/static/icons/gcs-file.svg{{end}}" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        {{if eq .Type "dir"}}
+        <a class="file-name" href="/dashboard?repo={{urlquery $.SelectedRepository.ID}}&amp;path={{urlquery .Path}}">{{.Name}}</a>
+        <p class="file-meta">Folder</p>
+        {{else}}
+        <a class="file-name" href="/api/repos/{{urlquery $.SelectedRepository.ID}}/download?path={{urlquery .Path}}">{{.Name}}</a>
+        <p class="file-meta">File</p>
+        {{end}}
+      </div>
+      <div class="file-actions">
+        {{if eq .Type "dir"}}
+        <a class="file-action file-action-primary" href="/dashboard?repo={{urlquery $.SelectedRepository.ID}}&amp;path={{urlquery .Path}}">Open</a>
+        {{else}}
+        <a class="file-action file-action-primary" href="/api/repos/{{urlquery $.SelectedRepository.ID}}/download?path={{urlquery .Path}}">Download</a>
+        {{end}}
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for {{.Name}}" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="{{if eq .Type "dir"}}share-folder{{else}}share-file{{end}}" data-item-repository="{{$.SelectedRepository.ID}}" data-item-path="{{.Path}}" data-item-name="{{.Name}}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-{{if eq .Type "dir"}}folder{{else}}file{{end}}" data-item-path="{{.Path}}" data-item-name="{{.Name}}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-{{if eq .Type "dir"}}folder{{else}}file{{end}}" data-item-path="{{.Path}}" data-item-name="{{.Name}}">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            {{if eq .Type "dir"}}
+            <form method="post" action="/api/repos/{{urlquery $.SelectedRepository.ID}}/folders/delete" data-confirm="Delete folder '{{.Path}}' and all of its files? This cannot be undone.">
+              <input type="hidden" name="path" value="{{.Path}}">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+            {{else}}
+            <form method="post" action="/api/repos/{{urlquery $.SelectedRepository.ID}}/files/delete" data-confirm="Delete {{.Name}} permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="{{.Path}}">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            {{end}}
+          </div>
+        </div>
+      </div>
+    </article>
+    {{end}}
+  </div>
+  {{if .RepositoryEntriesHasMore}}<div class="load-more-row"><button class="button button-secondary" type="button" data-load-more data-total="{{.RepositoryEntriesTotal}}" data-offset="{{len .RepositoryEntries}}">Load more — showing {{len .RepositoryEntries}} of {{.RepositoryEntriesTotal}}</button></div>{{end}}
+  <div class="no-search-results" data-no-search-results hidden>No matching files or folders.</div>
+  {{else}}
+  <div class="empty-folder-state">
+    <div class="empty-folder-icon" aria-hidden="true"><img src="/static/icons/gcs-folder.svg" alt="" width="30" height="30"></div>
+    <strong>This folder is empty</strong>
+    <p class="muted">Drop files here, or use Import to upload.</p>
+  </div>
+  {{end}}
+
+  <aside class="upload-toast" data-upload-toast hidden aria-live="polite">
+    <div class="upload-toast-heading">
+      <span class="upload-spinner" aria-hidden="true"></span>
+      <strong data-upload-status>Uploading files…</strong>
+    </div>
+    <div class="upload-toast-track"><span data-upload-progress-bar></span></div>
+    <div class="upload-toast-details">
+      <span class="upload-toast-name" data-upload-name>Preparing file…</span>
+      <span class="upload-toast-percent" data-upload-percent>0%</span>
+      <span class="upload-toast-count" data-upload-count>0 / 1</span>
+    </div>
+    <progress class="upload-progress" data-upload-progress max="100" value="0" hidden></progress>
+  </aside>
+</section>
+{{end}}
+
+{{if .HasLinkedGitHubAccounts}}
+<dialog class="create-folder-dialog dialog-base" data-create-folder-dialog aria-labelledby="create-folder-title">
+  <form method="post" action="/api/folders" class="dialog-form">
+    <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+    <div class="dialog-heading">
+      <p class="supporting-copy">New folder</p>
+      <h2 id="create-folder-title">Create a new folder</h2>
+      <p class="muted">Give your private file folder a name.</p>
+    </div>
+    <div class="dialog-field">
+      <label for="create-folder-name">Folder name</label>
+      <input id="create-folder-name" name="name" type="text" placeholder="My files" maxlength="200" autocomplete="off" required>
+      {{if .SelectedRepository}}
+      <input type="hidden" name="repository_id" value="{{.SelectedRepository.ID}}">
+      <input type="hidden" name="parent_directory" value="{{.CurrentDirectory}}">
+      {{end}}
+      <input type="hidden" name="description" value="">
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-create-folder-cancel>Cancel</button>
+      <button type="submit" class="button button-primary">Create folder</button>
+    </div>
+  </form>
+</dialog>
+{{end}}
+{{end}}

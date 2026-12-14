@@ -1,0 +1,43 @@
+{{define "register"}}
+<section class="auth-section">
+  <div class="auth-shell">
+    <div class="auth-intro">
+      <p class="kicker"><span>GCS</span>Create account</p>
+      <h1>Start with <span class="mark">GCS.</span></h1>
+      <p class="hero-copy">Create your GCS account first. You can link GitHub accounts from Settings after signing in.</p>
+      <ol class="auth-points">
+        <li><span class="label">01</span>Folders live in repositories your organization owns.</li>
+        <li><span class="label">02</span>Linked GitHub credentials stay encrypted on the server.</li>
+        <li><span class="label">03</span>Share files and folders with links you can revoke.</li>
+      </ol>
+    </div>
+    <div class="auth-card">
+      {{if .Flash}}<div class="flash flash-error" role="alert">{{.Flash}}</div>{{end}}
+
+      <form class="stack-form auth-form" method="post" action="/api/auth/register">
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        <div class="form-field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" minlength="3" maxlength="64" pattern="[A-Za-z0-9._-]+" placeholder="your-username" aria-describedby="username-help" required>
+          <p class="field-help" id="username-help">3&ndash;64 characters: letters, numbers, dot, dash, or underscore.</p>
+        </div>
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="256" placeholder="At least 12 characters" aria-describedby="password-help" required>
+          <p class="field-help" id="password-help">Use at least 12 characters. The password is hashed before storage.</p>
+        </div>
+        <div class="form-field">
+          <label for="password_confirmation">Confirm password</label>
+          <input id="password_confirmation" name="password_confirmation" type="password" autocomplete="new-password" minlength="12" maxlength="256" placeholder="Re-enter your password" required>
+        </div>
+        <button class="button button-primary button-wide" type="submit">Create account</button>
+      </form>
+
+      <div class="auth-divider"><span>Already registered?</span></div>
+      <a class="button button-secondary button-wide" href="/login">Sign in instead</a>
+      <p class="supporting-copy auth-note">Your GCS password stays separate from linked GitHub credentials.</p>
+      <p class="back-link"><a href="/">Return to home</a></p>
+    </div>
+  </div>
+</section>
+{{end}}

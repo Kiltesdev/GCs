@@ -1,0 +1,340 @@
+{{define "settings"}}
+<section class="page-header">
+  <p class="kicker"><span>GCS</span>Account</p>
+  <h1>Settings</h1>
+  <p class="lede">Signed in as <strong>{{.User.Username}}</strong>. Set up GitHub first — everything else is optional preferences.</p>
+</section>
+
+{{if .Flash}}<div class="flash flash-success" role="status">{{.Flash}}</div>{{end}}
+
+{{if not .HasLinkedGitHubAccounts}}
+<div class="setup-banner" role="status">
+  <strong>Finish setting up:</strong>
+  <span><a href="#github-setup">1. Link a GitHub account</a> → 2. Choose an organization</span>
+</div>
+{{else if not .ActiveGitHubOrgID}}
+<div class="setup-banner" role="status">
+  <strong>Almost done:</strong>
+  <span>GitHub is linked. <a href="#github-setup">Choose an organization</a> to enable repositories.</span>
+</div>
+{{end}}
+
+<div class="settings-layout">
+<nav class="settings-nav" aria-label="Settings sections">
+  <a href="#github-setup">GitHub setup</a>
+  <a href="#uploads">Uploads</a>
+  <a href="#password">Password</a>
+  <a href="#recovery">Recovery</a>
+  {{if .WebDAVEnabled}}<a href="#access">Apps &amp; keys</a>{{end}}
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<div class="settings-stack">
+
+  <section class="card settings-section" id="github-setup">
+    <h2>GitHub setup</h2>
+    <p class="muted">Your files live in GitHub repositories owned by one organization you choose. Two steps:</p>
+
+    <h3 class="settings-subhead"><span class="step-badge" aria-hidden="true">1</span> Link a GitHub account</h3>
+    <div class="section-heading">
+      <p class="muted">Link one or more accounts. You can unlink an account at any time.</p>
+      <form method="post" action="/api/github/link" class="inline-form">
+        <button class="button button-primary button-sm" type="submit">Link account</button>
+      </form>
+    </div>
+    <div class="flash hidden" data-app-install-status role="status"></div>
+    {{if .GitHubAccounts}}
+    <div class="account-list">
+      {{range .GitHubAccounts}}
+      <article class="account-row">
+        <div>
+          <strong>@{{.GitHubLogin}}</strong>
+          <span class="status-pill">{{.Status}}</span>
+          <p class="muted">{{if .OrganizationMember}}Organization member{{else}}Not a member of the configured organization{{end}}</p>
+        </div>
+        <form method="post" action="/api/github/unlink" data-confirm="Unlink this GitHub account?">
+          <input type="hidden" name="account_id" value="{{.ID}}">
+          <button class="button button-secondary button-sm" type="submit">Unlink</button>
+        </form>
+      </article>
+      {{end}}
+    </div>
+    {{else}}
+    <div class="empty-state">
+      <strong>No GitHub account linked yet.</strong>
+      <p class="muted">Use “Link account” above to connect one — you’ll be sent to GitHub to approve access.</p>
+    </div>
+    {{end}}
+
+    <h3 class="settings-subhead"><span class="step-badge" aria-hidden="true">2</span> Choose an organization</h3>
+    {{if .ActiveGitHubOrgID}}
+      <div class="active-org">
+        <span class="muted">Active organization</span>
+        <strong>{{.ActiveGitHubOrgLogin}}</strong>
+        <span class="status-pill">Active</span>
+      </div>
+      <p class="field-help">Only the active organization’s repositories are shown and writable. Other organizations you own stay saved here until you switch.</p>
+    {{else}}
+      <p class="muted">No organization chosen yet. Pick one below — until you do, there are no repositories to browse.</p>
+    {{end}}
+    {{if .OwnedGitHubOrgs}}
+    <div class="account-list">
+      {{range .OwnedGitHubOrgs}}
+      <article class="account-row">
+        <div>
+          <strong>{{.GitHubOrgLogin}}</strong>
+          <span class="status-pill">{{.Status}}</span>
+          {{if .TeamSlug}}<p class="muted">Team: {{.TeamSlug}}</p>{{end}}
+        </div>
+        {{if ne .Status "active"}}
+        <form method="post" action="/api/github/orgs/switch" class="inline-form" data-json-form="1">
+          <input type="hidden" name="github_org_id" value="{{.GitHubOrgID}}">
+          <button class="button button-secondary button-sm" type="submit" data-switch-org="{{.GitHubOrgID}}">Set active</button>
+        </form>
+        {{end}}
+        {{if eq .Status "active"}}
+        <form method="post" action="/api/github/orgs/release" class="inline-form" data-json-form="1" data-confirm="Release this organization? This is permanent. Data/ownership becomes your responsibility.">
+          <input type="hidden" name="github_org_id" value="{{.GitHubOrgID}}">
+          <input type="hidden" name="confirm" value="true">
+          <button class="button button-danger button-sm" type="submit" data-release-org="{{.GitHubOrgID}}">Release ownership</button>
+        </form>
+        {{end}}
+      </article>
+      {{end}}
+    </div>
+    {{else}}
+    <div class="empty-state">
+      <strong>No organization chosen yet.</strong>
+      <p class="muted">Organizations from your linked accounts appear below — pick one to make it active.</p>
+    </div>
+    {{end}}
+
+    {{if .HasLinkedGitHubAccounts}}
+    <p class="field-help">New to this? <a href="https://github.com/organizations/new" target="_blank" rel="noopener">Create a free organization on GitHub</a> first, then refresh this page and select it.</p>
+    <div class="account-list" data-org-select-container>
+      {{range .GitHubAccounts}}
+      <article class="account-row" data-account-id="{{.ID}}">
+        <div>
+          <strong>@{{.GitHubLogin}}</strong>
+          <span class="status-pill">{{.Status}}</span>
+        </div>
+        <div class="inline-control org-select-control">
+          <select class="org-select-dropdown" data-account-id="{{.ID}}" data-org-select aria-label="Organization for @{{.GitHubLogin}}">
+            <option value="">Loading organizations…</option>
+          </select>
+          <button type="button" class="button button-primary button-sm" data-select-org-btn data-account-id="{{.ID}}">Select</button>
+        </div>
+      </article>
+      {{end}}
+    </div>
+    {{else}}
+    <div class="empty-state">
+      <strong>Link a GitHub account first.</strong>
+      <p class="muted">Step 1 above. Once linked, your organizations will be listed here.</p>
+    </div>
+    {{end}}
+
+    <hr class="card-divider">
+    <h3 class="settings-subhead">Invite a collaborator</h3>
+    <p class="muted">Invite a GitHub user to your active organization as an admin. Your linked account must be an organization admin.</p>
+    <form method="post" action="/api/github/invite" class="stack-form settings-form-tight">
+      <label for="invitee-login">GitHub username</label>
+      <input id="invitee-login" name="invitee_login" type="text" placeholder="target-username" autocomplete="off" required>
+      <div><button class="button button-secondary" type="submit">Invite as admin</button></div>
+    </form>
+  </section>
+
+  <section class="card settings-section" id="uploads">
+    <h2>Uploads</h2>
+    <p class="muted">How new uploads are sent and stored. Both settings apply to new uploads only — files already stored keep what they started with.</p>
+
+    <h3 class="settings-subhead">Chunk size</h3>
+    {{if .SettingsLocked}}
+    <p class="muted">Locked while an upload is in progress. Come back once it finishes.</p>
+    {{else}}
+    <form method="post" action="/api/settings/chunk-size" class="stack-form settings-form-tight">
+      <label for="chunk-size">Send each file in pieces of</label>
+      <select id="chunk-size" data-chunk-size-select {{if not .DefaultChunkSizeIsCustom}}name="chunk_size"{{end}}>
+        <option value="0" {{if eq .DefaultChunkSize 0}}selected{{end}}>Deployment default</option>
+        {{range .ChunkSizePresets}}
+        <option value="{{.Bytes}}" {{if eq $.DefaultChunkSize .Bytes}}selected{{end}} {{if gt .Bytes $.MaxChunkSize}}disabled{{end}}>{{.Label}}</option>
+        {{end}}
+        <option value="custom" {{if .DefaultChunkSizeIsCustom}}selected{{end}}>Custom…</option>
+      </select>
+      <div data-custom-chunk-wrap {{if not .DefaultChunkSizeIsCustom}}hidden{{end}}>
+        <label for="chunk-size-custom">Custom size (bytes)</label>
+        <input id="chunk-size-custom" type="number" min="1" step="1" inputmode="numeric"
+          {{if .DefaultChunkSizeIsCustom}}name="chunk_size" value="{{.DefaultChunkSize}}"{{else}}name="chunk_size_custom" disabled{{end}}>
+      </div>
+      <p class="field-help">Bigger pieces mean fewer requests; smaller pieces restart faster on flaky connections. “Deployment default” is {{.RecommendedChunkSize}} bytes. Custom sizes can be up to {{.MaxChunkSize}} bytes.</p>
+      {{if and .CDNProxied (gt .MaxChunkSize 99000000)}}
+      <div class="flash flash-warn" role="note">
+        This deployment is behind a CDN, which caps request bodies at about 100&nbsp;MB. A chunk size above 99&nbsp;MB may be rejected by the proxy.
+      </div>
+      {{end}}
+      <div><button class="button button-primary" type="submit">Save chunk size</button></div>
+    </form>
+    {{end}}
+
+    <hr class="card-divider">
+    <h3 class="settings-subhead">Encryption</h3>
+    {{if not .EncryptionAvailable}}
+    <p class="muted">Unavailable — this deployment has no encryption key, so files are stored as uploaded.</p>
+    {{else}}
+    <form method="post" action="/api/settings/encryption" class="stack-form settings-form-tight">
+      <fieldset class="radio-set">
+        <legend class="sr-only">Content encryption</legend>
+        <label class="radio">
+          <input type="radio" name="content_encryption" value="on" {{if and .ContentEncryption .ContentEncryptionSet}}checked{{end}}>
+          <span><strong>Encrypt new uploads</strong> <span class="muted">&mdash; encrypted before storage</span></span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="content_encryption" value="off" {{if and (not .ContentEncryption) .ContentEncryptionSet}}checked{{end}}>
+          <span><strong>Don’t encrypt</strong> <span class="muted">&mdash; stored as uploaded</span></span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="content_encryption" value="default" {{if not .ContentEncryptionSet}}checked{{end}}>
+          <span><strong>Use the deployment default</strong> <span class="muted">&mdash; currently {{if .ContentEncryption}}encrypted{{else}}not encrypted{{end}}</span></span>
+        </label>
+      </fieldset>
+      <div><button class="button button-primary" type="submit">Save encryption</button></div>
+    </form>
+    {{end}}
+  </section>
+
+  <section class="card settings-section" id="password">
+    <h2>Change your password</h2>
+    <form method="post" action="/api/auth/password" class="stack-form settings-form-tight">
+      <label for="current-password">Current password</label>
+      <input id="current-password" name="current_password" type="password" autocomplete="current-password" required>
+      <label for="new-password">New password</label>
+      <input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="12" required>
+      <p class="field-help">At least 12 characters.</p>
+      <label for="confirm-password">Confirm new password</label>
+      <input id="confirm-password" name="new_password_confirmation" type="password" autocomplete="new-password" minlength="12" required>
+      <p class="field-help">Changing your password signs out every active session, including this one.</p>
+      <div><button class="button button-primary" type="submit">Change password</button></div>
+    </form>
+  </section>
+
+  <section class="card settings-section" id="recovery" data-recovery>
+    <h2>Recovery key</h2>
+    <p class="muted">If this server or its database is ever lost, your files live on in GitHub — this key is what lets you (or a rebuilt GCS) decrypt them there. Create a key, save the private key somewhere safe offline, and never share it. Keep every private key you are issued: each unlocks the recovery bundle written at its issuance.</p>
+    <p class="muted" data-recovery-status>Checking recovery key status…</p>
+    <div class="stack-form settings-form-tight">
+      <div class="action-row settings-actions">
+        <button type="button" class="button button-primary" data-recovery-create>Create recovery key</button>
+        <button type="button" class="button button-secondary hidden" data-recovery-rotate>Rotate recovery key</button>
+        <button type="button" class="button button-secondary hidden" data-recovery-sync>Sync recovery bundle</button>
+      </div>
+      <div class="flash flash-warn" role="status" data-recovery-created hidden>
+        <div>
+          <strong>Save this private key now — it is shown once and cannot be recovered.</strong>
+          <label for="recovery-private-key">Recovery private key</label>
+          <div class="inline-control">
+            <input id="recovery-private-key" type="text" readonly>
+            <button class="button button-secondary button-sm" type="button" data-copy-target="recovery-private-key">Copy</button>
+            <button class="button button-secondary button-sm" type="button" data-recovery-download>Download</button>
+          </div>
+          <p class="muted">Fingerprint: <code data-recovery-fingerprint></code></p>
+          <p class="muted">If you lose this key, an admin can re-issue a new one for your account — but only from a signed-in admin session on a running GCS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  {{if .WebDAVEnabled}}
+  <section class="card settings-section" id="access">
+    <h2>Connect with WebDAV</h2>
+    <p class="muted">Mount GCS as a folder in your file manager, using your GCS username and password. WebDAV runs on its own port at the root path.</p>
+    <div class="stack-form settings-form-tight">
+      <label for="webdav-url">WebDAV endpoint</label>
+      <div class="inline-control">
+        <input id="webdav-url" type="text" value="{{.WebDAVPath}}" readonly data-copy-value="{{.WebDAVPath}}">
+        <button class="button button-secondary button-sm" type="button" data-copy-target="webdav-url">Copy</button>
+      </div>
+      <p class="field-help">On this machine that’s usually <code>http://127.0.0.1:5011/</code>; from elsewhere use your public WebDAV address. The legacy alias <code>{{.WebDAVAlias}}</code> still works.</p>
+    </div>
+  </section>
+  {{end}}
+
+  {{if .S3Enabled}}
+  <section class="card settings-section" {{if not .WebDAVEnabled}}id="access"{{end}} data-s3-settings data-s3-path="{{.S3Path}}" data-s3-bucket="{{.S3BucketName}}">
+    <h2>S3-compatible access</h2>
+    <p class="muted">For rclone, backup tools, and other S3 clients. Create a dedicated key — the secret is shown once, at creation, and cannot be recovered later.</p>
+    <form class="stack-form settings-form-tight" data-s3-create-form>
+      <label for="s3-key-description">Description <span class="muted">(optional)</span></label>
+      <input id="s3-key-description" name="description" type="text" maxlength="120" autocomplete="off" placeholder="Desktop backup">
+      <div><button class="button button-primary" type="submit">Create access key</button></div>
+    </form>
+    <div class="flash flash-warn" role="status" data-s3-created hidden>
+      <div>
+        <strong>Save this secret now — it cannot be shown again.</strong>
+        <label for="s3-created-access-key">Access key ID</label>
+        <div class="inline-control"><input id="s3-created-access-key" type="text" readonly><button class="button button-secondary button-sm" type="button" data-copy-target="s3-created-access-key">Copy</button></div>
+        <label for="s3-created-secret-key">Secret access key</label>
+        <div class="inline-control"><input id="s3-created-secret-key" type="text" readonly><button class="button button-secondary button-sm" type="button" data-copy-target="s3-created-secret-key">Copy</button></div>
+        <p class="muted">Bucket: <code data-s3-created-bucket></code></p>
+      </div>
+    </div>
+    <div class="stack-form settings-form-tight" data-s3-key-list>
+      <p class="muted" data-s3-key-status>Loading S3 keys…</p>
+    </div>
+  </section>
+  {{end}}
+
+  <section class="card settings-section settings-danger" id="advanced">
+    <h2>Advanced</h2>
+    <p class="muted">Recovery actions for organizations you previously released. Most people never need these.</p>
+
+    <details class="advanced-details">
+      <summary>Restore a released organization</summary>
+      <p class="field-help">If you released an organization earlier, enter its login to preview any GCS repositories still in it (read-only), then re-claim it. Reprovisioning goes further: it <strong>deletes</strong> those repositories and starts fresh. The currently <em>active</em> organization cannot be wiped — select another organization or release it first, then re-claim and reprovision.</p>
+      {{range .OwnedGitHubOrgs}}{{if eq .Status "released"}}
+      <div class="account-row">
+        <div>
+          <strong>{{.GitHubOrgLogin}}</strong>
+          <span class="status-pill">{{.Status}}</span>
+          <p class="muted">Previously yours — restore it without typing anything.</p>
+        </div>
+        <button type="button" class="button button-secondary button-sm" data-restore-org-login="{{.GitHubOrgLogin}}" data-restore-org-id="{{.GitHubOrgID}}">Restore this organization</button>
+      </div>
+      {{end}}{{end}}
+      <div class="stack-form settings-form-tight">
+        <label for="reclaim-org-login">Organization login</label>
+        <input id="reclaim-org-login" type="text" placeholder="AshToxin">
+        <p class="field-help">The name after <code>github.com/</code> — for <code>github.com/AshToxin</code>, enter <code>AshToxin</code>.</p>
+        <div class="action-row settings-actions">
+          <button type="button" class="button button-secondary" id="discover-artifacts-btn">Discover artifacts</button>
+          <button type="button" class="button button-primary hidden" id="reclaim-org-btn">Re-claim organization</button>
+        </div>
+      </div>
+      <div id="reclaim-artifacts" class="empty-state hidden">
+        <strong>Discoverable artifacts</strong>
+        <p class="muted">GCS-related repositories found in this organization (read-only preview):</p>
+        <ul id="artifact-list"></ul>
+        <p class="field-help hidden" id="reclaim-note"></p>
+        <form method="post" action="/api/github/orgs/reprovision" class="inline-form" data-json-form="1" data-confirm="This will DELETE all GCS-related repositories and start fresh. This cannot be undone. Are you sure?">
+          <input type="hidden" name="github_org_id" id="reprovision-org-id">
+          <input type="hidden" name="github_org_login" id="reprovision-org-login">
+          <input type="hidden" name="confirm_reprovision" value="true">
+          <button class="button button-danger" type="submit">Wipe and reprovision</button>
+        </form>
+      </div>
+    </details>
+
+    <details class="advanced-details">
+      <summary>Developer API reference</summary>
+      <ul class="api-reference">
+        <li><code>GET /api/github/orgs/available?account_id=…</code></li>
+        <li><code>GET /api/github/orgs/owned</code> · <code>GET /api/github/orgs/active</code></li>
+        <li><code>POST /api/github/orgs/select</code> · <code>POST /api/github/orgs/switch</code> · <code>POST /api/github/orgs/release</code></li>
+        <li><code>GET /api/github/orgs/artifacts?github_org_login=…</code></li>
+        <li><code>POST /api/github/orgs/reclaim</code> · <code>POST /api/github/orgs/reprovision</code></li>
+      </ul>
+    </details>
+  </section>
+
+</div>
+</div>
+{{end}}

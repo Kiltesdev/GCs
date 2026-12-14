@@ -1,0 +1,18 @@
+{{define "admin"}}
+<section class="page-header">
+  <p class="kicker"><span>GCS</span>Admin</p>
+  <h1>Account registration</h1>
+  <p class="lede">Control whether new local accounts can be created. Existing users remain active.</p>
+</section>
+
+{{if .Flash}}<div class="flash flash-success" role="status">{{.Flash}}</div>{{end}}
+
+<section class="card">
+  <h2>{{if .SignupEnabled}}Signups are open{{else}}Signups are closed{{end}}</h2>
+  <p class="muted">{{if .SignupEnabled}}Anyone with the registration page can create a local account.{{else}}New registrations are blocked until you open them again.{{end}}</p>
+  <form method="post" action="/api/admin/signup-policy" class="inline-form">
+    <input type="hidden" name="signup_enabled" value="{{if .SignupEnabled}}false{{else}}true{{end}}">
+    <button class="button {{if .SignupEnabled}}button-danger{{else}}button-primary{{end}}" type="submit">{{if .SignupEnabled}}Disable signups{{else}}Enable signups{{end}}</button>
+  </form>
+</section>
+{{end}}

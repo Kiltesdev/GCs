@@ -1,0 +1,16 @@
+{{define "share"}}
+<section class="narrow-section centered-section share-page" data-share-id="{{.ShareID}}">
+  <div id="share-status" class="share-status" role="status">Loading shared item.</div>
+  <div id="share-error" class="alert alert-error hidden" role="alert"></div>
+  <div id="share-card" class="card share-card hidden">
+    <p class="kicker"><span>GCS</span>Shared with you</p>
+    <div class="file-icon" aria-hidden="true"><img id="share-icon" src="/static/icons/gcs-file.svg" alt="" width="30" height="30"></div>
+    <h1 id="share-filename">Shared item</h1>
+    <p id="share-meta" class="supporting-copy"></p>
+    <a id="share-download" class="button button-primary button-wide hidden" href="#">Download file</a>
+    <div id="share-folder-list" class="share-folder-list hidden"></div>
+    <p id="share-path" class="share-path"></p>
+  </div>
+  <p class="back-link"><a href="/">Open GCS</a></p>
+</section>
+{{end}}

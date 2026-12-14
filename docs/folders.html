@@ -1,0 +1,403 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GCS is a private file workspace for GitHub-backed folders, uploads, and sharing.">
+  <meta name="color-scheme" content="light dark">
+  <title>Dashboard · GCS</title>
+  <link rel="stylesheet" href="static/css/site.css">
+  <link rel="preload" href="static/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="static/icons/gcs-mark.svg">
+  
+  <script src="static/js/theme.js"></script>
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header app-header">
+    
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    
+    <a class="brand" href="folders.html" aria-label="GCS home">
+      <img class="brand-mark-image" src="static/icons/gcs-mark.svg" alt="" width="26" height="26">
+      <span class="brand-word">GCS</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+      
+      <span class="account-name">demo</span>
+      
+    </nav>
+  </header>
+  
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" data-sidebar>
+      <nav class="side-nav" aria-label="Workspace">
+        <a href="folders.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          Dashboard
+        </a>
+        <a href="shares.html" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+          Shares
+        </a>
+        <a href="settings.html" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>
+          Settings
+        </a>
+        
+        <a href="admin.html" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V5.8Z"/><path d="m9.5 11.5 1.8 1.8 3.2-3.6"/></svg>
+          Admin
+        </a>
+        
+      </nav>
+      <div class="side-foot">
+        <a class="side-link" href="privacy.html">Privacy and security</a>
+        <form method="post" action="/api/auth/logout" class="inline-form">
+          <input type="hidden" name="csrf_token" value="tok">
+          <button class="side-link" type="submit">Log out</button>
+        </form>
+      </div>
+    </aside>
+    <main class="page-shell app-page-shell" id="main-content" tabindex="-1">
+      
+
+
+
+<section class="folders-view" aria-label="Folders">
+  <header class="content-heading">
+    <div>
+      <p class="kicker"><span>GCS</span>Workspace</p>
+      <h1>Folders</h1>
+      <p class="content-count"><span data-result-count>6</span> total</p>
+    </div>
+    <button class="button button-primary" type="button" data-create-folder-open>
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+      New folder
+    </button>
+  </header>
+
+  <div class="list-toolbar">
+    <label class="search-field folder-file-search" for="file-search">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+      <input id="file-search" type="search" placeholder="Filter folders…" autocomplete="off" data-file-search>
+    </label>
+    <label class="sort-field" for="folder-sort"><span>Sort</span>
+      <select id="folder-sort" data-sort>
+        <option value="name-asc" selected>Name (A–Z)</option>
+        <option value="name-desc">Name (Z–A)</option>
+      </select>
+    </label>
+    <div class="view-toggle" role="group" aria-label="Layout">
+      <button class="view-toggle-btn" type="button" data-view-toggle="list" aria-pressed="true" aria-label="List view" title="List view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>
+      </button>
+      <button class="view-toggle-btn" type="button" data-view-toggle="grid" aria-pressed="false" aria-label="Grid view" title="Grid view">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+      </button>
+    </div>
+  </div>
+
+  
+  <div class="file-list" data-file-list>
+    
+    <article class="file-row file-row-no-check" data-file-row data-file-name="Design assets" data-file-path="" data-file-type="repo" data-repo-id="r0">
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        <a class="file-name" href="files.html">Design assets</a>
+        <p class="file-meta">File folder <time datetime="2026-01-10">10 Jan 2026</time></p>
+      </div>
+      <div class="file-actions">
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Design assets" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r0" data-item-path="" data-item-name="Design assets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-root-folder" data-item-repository="r0" data-item-name="Design assets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            <form method="post" action="/api/repos/r0/delete" data-confirm-name="Design assets">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row file-row-no-check" data-file-row data-file-name="Invoices 2026" data-file-path="" data-file-type="repo" data-repo-id="r1">
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        <a class="file-name" href="files.html">Invoices 2026</a>
+        <p class="file-meta">Private File folder <time datetime="2026-02-11">11 Feb 2026</time></p>
+      </div>
+      <div class="file-actions">
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Invoices 2026" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r1" data-item-path="" data-item-name="Invoices 2026">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-root-folder" data-item-repository="r1" data-item-name="Invoices 2026">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            <form method="post" action="/api/repos/r1/delete" data-confirm-name="Invoices 2026">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row file-row-no-check" data-file-row data-file-name="Photos" data-file-path="" data-file-type="repo" data-repo-id="r2">
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        <a class="file-name" href="files.html">Photos</a>
+        <p class="file-meta">File folder <time datetime="2026-03-12">12 Mar 2026</time></p>
+      </div>
+      <div class="file-actions">
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Photos" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r2" data-item-path="" data-item-name="Photos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-root-folder" data-item-repository="r2" data-item-name="Photos">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            <form method="post" action="/api/repos/r2/delete" data-confirm-name="Photos">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row file-row-no-check" data-file-row data-file-name="Project Atlas" data-file-path="" data-file-type="repo" data-repo-id="r3">
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        <a class="file-name" href="files.html">Project Atlas</a>
+        <p class="file-meta">Private File folder <time datetime="2026-04-13">13 Apr 2026</time></p>
+      </div>
+      <div class="file-actions">
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Project Atlas" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r3" data-item-path="" data-item-name="Project Atlas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-root-folder" data-item-repository="r3" data-item-name="Project Atlas">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            <form method="post" action="/api/repos/r3/delete" data-confirm-name="Project Atlas">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row file-row-no-check" data-file-row data-file-name="Research papers" data-file-path="" data-file-type="repo" data-repo-id="r4">
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        <a class="file-name" href="files.html">Research papers</a>
+        <p class="file-meta">File folder <time datetime="2026-05-14">14 May 2026</time></p>
+      </div>
+      <div class="file-actions">
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Research papers" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r4" data-item-path="" data-item-name="Research papers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-root-folder" data-item-repository="r4" data-item-name="Research papers">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            <form method="post" action="/api/repos/r4/delete" data-confirm-name="Research papers">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row file-row-no-check" data-file-row data-file-name="Backups" data-file-path="" data-file-type="repo" data-repo-id="r5">
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        <a class="file-name" href="files.html">Backups</a>
+        <p class="file-meta">Private File folder <time datetime="2026-06-15">15 Jun 2026</time></p>
+      </div>
+      <div class="file-actions">
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Backups" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r5" data-item-path="" data-item-name="Backups">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-root-folder" data-item-repository="r5" data-item-name="Backups">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            <form method="post" action="/api/repos/r5/delete" data-confirm-name="Backups">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+          </div>
+        </div>
+      </div>
+    </article>
+    
+  </div>
+  <div class="no-search-results" data-no-search-results hidden>No matching folders.</div>
+  
+</section>
+
+
+
+<dialog class="create-folder-dialog dialog-base" data-create-folder-dialog aria-labelledby="create-folder-title">
+  <form method="post" action="/api/folders" class="dialog-form">
+    <input type="hidden" name="csrf_token" value="tok">
+    <div class="dialog-heading">
+      <p class="supporting-copy">New folder</p>
+      <h2 id="create-folder-title">Create a new folder</h2>
+      <p class="muted">Give your private file folder a name.</p>
+    </div>
+    <div class="dialog-field">
+      <label for="create-folder-name">Folder name</label>
+      <input id="create-folder-name" name="name" type="text" placeholder="My files" maxlength="200" autocomplete="off" required>
+      
+      <input type="hidden" name="description" value="">
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-create-folder-cancel>Cancel</button>
+      <button type="submit" class="button button-primary">Create folder</button>
+    </div>
+  </form>
+</dialog>
+
+
+    </main>
+  </div>
+  <nav class="tab-bar" aria-label="Workspace shortcuts">
+    <a href="folders.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+      <span>Files</span>
+    </a>
+    <a href="shares.html" >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+      <span>Shares</span>
+    </a>
+    <a href="settings.html" >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>
+      <span>Settings</span>
+    </a>
+    
+    <a href="admin.html" >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V5.8Z"/><path d="m9.5 11.5 1.8 1.8 3.2-3.6"/></svg>
+      <span>Admin</span>
+    </a>
+    
+  </nav>
+  
+  
+
+  <dialog class="dialog-base" id="gcs-confirm-dialog" aria-labelledby="gcs-confirm-title">
+    <div class="dialog-form">
+      <div class="dialog-heading">
+        <h2 id="gcs-confirm-title" data-gcs-confirm-title>Confirm action</h2>
+        <p class="muted" data-gcs-confirm-message></p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-gcs-confirm-cancel>Cancel</button>
+        <button type="button" class="button button-danger" data-gcs-confirm-ok>Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog-base" id="gcs-prompt-dialog" aria-labelledby="gcs-prompt-title">
+    <form method="dialog" class="dialog-form" data-gcs-prompt-form>
+      <div class="dialog-heading">
+        <h2 id="gcs-prompt-title" data-gcs-prompt-title>Enter value</h2>
+        <p class="muted" data-gcs-prompt-message></p>
+      </div>
+      <div class="dialog-field">
+        <label for="gcs-prompt-input" data-gcs-prompt-label>Value</label>
+        <input id="gcs-prompt-input" type="text" autocomplete="off" data-gcs-prompt-input>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-gcs-prompt-cancel>Cancel</button>
+        <button type="submit" class="button button-primary" data-gcs-prompt-ok>Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="static/js/ui.js" defer></script>
+  <script src="static/js/file-list.js" defer></script>
+  <script src="static/js/upload.js" defer></script>
+  <script src="static/js/site.js" defer></script>
+  
+  
+  
+<script src="static/js/preview.js" defer></script>
+</body>
+</html>

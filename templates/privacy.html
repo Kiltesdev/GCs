@@ -1,0 +1,47 @@
+{{define "privacy"}}
+<div class="privacy" data-thread>
+<section class="narrow-section">
+  <header class="privacy-head" data-thread-lane="right">
+    <p class="kicker"><span>GCS</span>Privacy and security</p>
+    <h1>How GCS handles <em class="scribble" data-thread-start>your data.</em></h1>
+    <p class="hero-copy">GCS keeps the data it stores to a minimum. This page explains what the service accesses, stores, and avoids.</p>
+  </header>
+  <nav class="toc-card" aria-label="On this page" data-thread-lane="left">
+    <strong>On this page</strong>
+    <a href="#what-gcs-does">What GCS does</a>
+    <a href="#what-we-store">What we store</a>
+    <a href="#what-we-do-not">What we do not do</a>
+    <a href="#access-revocation">Access revocation</a>
+  </nav>
+  <article class="card prose-card" id="what-gcs-does" data-thread-lane="right" data-reveal>
+    <h2>What GCS does</h2>
+    <ul>
+      <li>Lists repositories and contents through the GitHub API.</li>
+      <li>Uploads files by creating commits in your repositories.</li>
+      <li>Splits large files into chunks when the upload flow requires it.</li>
+      <li>Creates folders with a <code>.gitkeep</code> placeholder.</li>
+      <li>Generates shareable public links for individual files and folders.</li>
+    </ul>
+  </article>
+  <article class="card prose-card" id="what-we-store" data-thread-lane="left" data-reveal>
+    <h2>What we store</h2>
+    <p>GCS stores minimal server-side records: an encrypted GitHub access token so your session can persist, share-link metadata, user activity, and repository-group mappings for overflow repositories. File content remains in GitHub and is fetched when needed.</p>
+  </article>
+  <article class="card prose-card" id="what-we-do-not" data-thread-lane="right" data-reveal>
+    <h2>What we do not do</h2>
+    <ul>
+      <li>It does not store your GitHub password.</li>
+      <li>It does not store your files on GCS servers.</li>
+      <li>It does not modify repositories beyond file operations you initiate.</li>
+      <li>It does not access repositories belonging to other users.</li>
+      <li>It does not sell, share, or use your data for advertising or training.</li>
+    </ul>
+  </article>
+  <article class="card prose-card" id="access-revocation" data-thread-lane="left" data-reveal>
+    <h2>Access revocation</h2>
+    <p>You can revoke access at any time from <a href="https://github.com/settings/applications" target="_blank" rel="noopener noreferrer">GitHub Settings, Applications</a>. Once revoked, GCS can no longer access your repositories.</p>
+  </article>
+  <div class="action-row privacy-actions"><a class="button button-primary button-lg" href="/login" data-thread-end>Sign in to GCS</a><a class="text-link" href="/">Return home</a></div>
+</section>
+</div>
+{{end}}

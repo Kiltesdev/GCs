@@ -1,0 +1,37 @@
+{{define "login"}}
+<section class="auth-section">
+  <div class="auth-shell">
+    <div class="auth-intro">
+      <p class="kicker"><span>GCS</span>Sign in</p>
+      <h1>Welcome <span class="mark">back.</span></h1>
+      <p class="hero-copy">Sign in to manage folders, uploads, and linked GitHub accounts.</p>
+      <ol class="auth-points">
+        <li><span class="label">01</span>Folders live in repositories your organization owns.</li>
+        <li><span class="label">02</span>Linked GitHub credentials stay encrypted on the server.</li>
+        <li><span class="label">03</span>Share files and folders with links you can revoke.</li>
+      </ol>
+    </div>
+    <div class="auth-card">
+      {{if .Flash}}<div class="flash flash-error" role="alert">{{.Flash}}</div>{{end}}
+
+      <form class="stack-form auth-form" method="post" action="/api/auth/login">
+        <input type="hidden" name="csrf_token" value="{{.CSRFToken}}">
+        <div class="form-field">
+          <label for="username">Username</label>
+          <input id="username" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" placeholder="your-username" required>
+        </div>
+        <div class="form-field">
+          <label for="password">Password</label>
+          <input id="password" name="password" type="password" autocomplete="current-password" placeholder="Your password" required>
+        </div>
+        <button class="button button-primary button-wide" type="submit">Sign in</button>
+      </form>
+
+      <div class="auth-divider"><span>New to GCS?</span></div>
+      <a class="button button-secondary button-wide" href="/register">Create an account</a>
+      <p class="supporting-copy auth-note">GitHub accounts are linked after you sign in. GitHub OAuth is not your primary GCS login.</p>
+      <p class="back-link"><a href="/">Return to home</a></p>
+    </div>
+  </div>
+</section>
+{{end}}

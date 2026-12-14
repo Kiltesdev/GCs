@@ -1,0 +1,372 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GCS is a private file workspace for GitHub-backed folders, uploads, and sharing.">
+  <meta name="color-scheme" content="light dark">
+  <title>Settings · GCS</title>
+  <link rel="stylesheet" href="static/css/site.css">
+  <link rel="preload" href="static/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="static/icons/gcs-mark.svg">
+  
+  <script src="static/js/theme.js"></script>
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header app-header">
+    
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    
+    <a class="brand" href="folders.html" aria-label="GCS home">
+      <img class="brand-mark-image" src="static/icons/gcs-mark.svg" alt="" width="26" height="26">
+      <span class="brand-word">GCS</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+      
+      <span class="account-name">demo</span>
+      
+    </nav>
+  </header>
+  
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" data-sidebar>
+      <nav class="side-nav" aria-label="Workspace">
+        <a href="folders.html" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          Dashboard
+        </a>
+        <a href="shares.html" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+          Shares
+        </a>
+        <a href="settings.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>
+          Settings
+        </a>
+        
+        <a href="admin.html" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V5.8Z"/><path d="m9.5 11.5 1.8 1.8 3.2-3.6"/></svg>
+          Admin
+        </a>
+        
+      </nav>
+      <div class="side-foot">
+        <a class="side-link" href="privacy.html">Privacy and security</a>
+        <form method="post" action="/api/auth/logout" class="inline-form">
+          <input type="hidden" name="csrf_token" value="tok">
+          <button class="side-link" type="submit">Log out</button>
+        </form>
+      </div>
+    </aside>
+    <main class="page-shell app-page-shell" id="main-content" tabindex="-1">
+      
+<section class="page-header">
+  <p class="kicker"><span>GCS</span>Account</p>
+  <h1>Settings</h1>
+  <p class="lede">Signed in as <strong>demo</strong>. Set up GitHub first — everything else is optional preferences.</p>
+</section>
+
+
+
+
+<div class="setup-banner" role="status">
+  <strong>Finish setting up:</strong>
+  <span><a href="#github-setup">1. Link a GitHub account</a> → 2. Choose an organization</span>
+</div>
+
+
+<div class="settings-layout">
+<nav class="settings-nav" aria-label="Settings sections">
+  <a href="#github-setup">GitHub setup</a>
+  <a href="#uploads">Uploads</a>
+  <a href="#password">Password</a>
+  <a href="#recovery">Recovery</a>
+  <a href="#access">Apps &amp; keys</a>
+  <a href="#advanced">Advanced</a>
+</nav>
+
+<div class="settings-stack">
+
+  <section class="card settings-section" id="github-setup">
+    <h2>GitHub setup</h2>
+    <p class="muted">Your files live in GitHub repositories owned by one organization you choose. Two steps:</p>
+
+    <h3 class="settings-subhead"><span class="step-badge" aria-hidden="true">1</span> Link a GitHub account</h3>
+    <div class="section-heading">
+      <p class="muted">Link one or more accounts. You can unlink an account at any time.</p>
+      <form method="post" action="/api/github/link" class="inline-form">
+        <button class="button button-primary button-sm" type="submit">Link account</button>
+      </form>
+    </div>
+    <div class="flash hidden" data-app-install-status role="status"></div>
+    
+    <div class="empty-state">
+      <strong>No GitHub account linked yet.</strong>
+      <p class="muted">Use “Link account” above to connect one — you’ll be sent to GitHub to approve access.</p>
+    </div>
+    
+
+    <h3 class="settings-subhead"><span class="step-badge" aria-hidden="true">2</span> Choose an organization</h3>
+    
+      <p class="muted">No organization chosen yet. Pick one below — until you do, there are no repositories to browse.</p>
+    
+    
+    <div class="empty-state">
+      <strong>No organization chosen yet.</strong>
+      <p class="muted">Organizations from your linked accounts appear below — pick one to make it active.</p>
+    </div>
+    
+
+    
+    <div class="empty-state">
+      <strong>Link a GitHub account first.</strong>
+      <p class="muted">Step 1 above. Once linked, your organizations will be listed here.</p>
+    </div>
+    
+
+    <hr class="card-divider">
+    <h3 class="settings-subhead">Invite a collaborator</h3>
+    <p class="muted">Invite a GitHub user to your active organization as an admin. Your linked account must be an organization admin.</p>
+    <form method="post" action="/api/github/invite" class="stack-form settings-form-tight">
+      <label for="invitee-login">GitHub username</label>
+      <input id="invitee-login" name="invitee_login" type="text" placeholder="target-username" autocomplete="off" required>
+      <div><button class="button button-secondary" type="submit">Invite as admin</button></div>
+    </form>
+  </section>
+
+  <section class="card settings-section" id="uploads">
+    <h2>Uploads</h2>
+    <p class="muted">How new uploads are sent and stored. Both settings apply to new uploads only — files already stored keep what they started with.</p>
+
+    <h3 class="settings-subhead">Chunk size</h3>
+    
+    <form method="post" action="/api/settings/chunk-size" class="stack-form settings-form-tight">
+      <label for="chunk-size">Send each file in pieces of</label>
+      <select id="chunk-size" data-chunk-size-select name="chunk_size">
+        <option value="0" >Deployment default</option>
+        
+        <option value="4194304"  >4 MB</option>
+        
+        <option value="8388608" selected >8 MB</option>
+        
+        <option value="52428800"  >50 MB</option>
+        
+        <option value="custom" >Custom…</option>
+      </select>
+      <div data-custom-chunk-wrap hidden>
+        <label for="chunk-size-custom">Custom size (bytes)</label>
+        <input id="chunk-size-custom" type="number" min="1" step="1" inputmode="numeric"
+          name="chunk_size_custom" disabled>
+      </div>
+      <p class="field-help">Bigger pieces mean fewer requests; smaller pieces restart faster on flaky connections. “Deployment default” is 8388608 bytes. Custom sizes can be up to 104857600 bytes.</p>
+      
+      <div class="flash flash-warn" role="note">
+        This deployment is behind a CDN, which caps request bodies at about 100&nbsp;MB. A chunk size above 99&nbsp;MB may be rejected by the proxy.
+      </div>
+      
+      <div><button class="button button-primary" type="submit">Save chunk size</button></div>
+    </form>
+    
+
+    <hr class="card-divider">
+    <h3 class="settings-subhead">Encryption</h3>
+    
+    <form method="post" action="/api/settings/encryption" class="stack-form settings-form-tight">
+      <fieldset class="radio-set">
+        <legend class="sr-only">Content encryption</legend>
+        <label class="radio">
+          <input type="radio" name="content_encryption" value="on" checked>
+          <span><strong>Encrypt new uploads</strong> <span class="muted">&mdash; encrypted before storage</span></span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="content_encryption" value="off" >
+          <span><strong>Don’t encrypt</strong> <span class="muted">&mdash; stored as uploaded</span></span>
+        </label>
+        <label class="radio">
+          <input type="radio" name="content_encryption" value="default" >
+          <span><strong>Use the deployment default</strong> <span class="muted">&mdash; currently encrypted</span></span>
+        </label>
+      </fieldset>
+      <div><button class="button button-primary" type="submit">Save encryption</button></div>
+    </form>
+    
+  </section>
+
+  <section class="card settings-section" id="password">
+    <h2>Change your password</h2>
+    <form method="post" action="/api/auth/password" class="stack-form settings-form-tight">
+      <label for="current-password">Current password</label>
+      <input id="current-password" name="current_password" type="password" autocomplete="current-password" required>
+      <label for="new-password">New password</label>
+      <input id="new-password" name="new_password" type="password" autocomplete="new-password" minlength="12" required>
+      <p class="field-help">At least 12 characters.</p>
+      <label for="confirm-password">Confirm new password</label>
+      <input id="confirm-password" name="new_password_confirmation" type="password" autocomplete="new-password" minlength="12" required>
+      <p class="field-help">Changing your password signs out every active session, including this one.</p>
+      <div><button class="button button-primary" type="submit">Change password</button></div>
+    </form>
+  </section>
+
+  <section class="card settings-section" id="recovery" data-recovery>
+    <h2>Recovery key</h2>
+    <p class="muted">If this server or its database is ever lost, your files live on in GitHub — this key is what lets you (or a rebuilt GCS) decrypt them there. Create a key, save the private key somewhere safe offline, and never share it. Keep every private key you are issued: each unlocks the recovery bundle written at its issuance.</p>
+    <p class="muted" data-recovery-status>Checking recovery key status…</p>
+    <div class="stack-form settings-form-tight">
+      <div class="action-row settings-actions">
+        <button type="button" class="button button-primary" data-recovery-create>Create recovery key</button>
+        <button type="button" class="button button-secondary hidden" data-recovery-rotate>Rotate recovery key</button>
+        <button type="button" class="button button-secondary hidden" data-recovery-sync>Sync recovery bundle</button>
+      </div>
+      <div class="flash flash-warn" role="status" data-recovery-created hidden>
+        <div>
+          <strong>Save this private key now — it is shown once and cannot be recovered.</strong>
+          <label for="recovery-private-key">Recovery private key</label>
+          <div class="inline-control">
+            <input id="recovery-private-key" type="text" readonly>
+            <button class="button button-secondary button-sm" type="button" data-copy-target="recovery-private-key">Copy</button>
+            <button class="button button-secondary button-sm" type="button" data-recovery-download>Download</button>
+          </div>
+          <p class="muted">Fingerprint: <code data-recovery-fingerprint></code></p>
+          <p class="muted">If you lose this key, an admin can re-issue a new one for your account — but only from a signed-in admin session on a running GCS.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  
+  <section class="card settings-section" id="access">
+    <h2>Connect with WebDAV</h2>
+    <p class="muted">Mount GCS as a folder in your file manager, using your GCS username and password. WebDAV runs on its own port at the root path.</p>
+    <div class="stack-form settings-form-tight">
+      <label for="webdav-url">WebDAV endpoint</label>
+      <div class="inline-control">
+        <input id="webdav-url" type="text" value="https://gcs.example/dav/" readonly data-copy-value="https://gcs.example/dav/">
+        <button class="button button-secondary button-sm" type="button" data-copy-target="webdav-url">Copy</button>
+      </div>
+      <p class="field-help">On this machine that’s usually <code>http://127.0.0.1:5011/</code>; from elsewhere use your public WebDAV address. The legacy alias <code>/webdav/</code> still works.</p>
+    </div>
+  </section>
+  
+
+  
+
+  <section class="card settings-section settings-danger" id="advanced">
+    <h2>Advanced</h2>
+    <p class="muted">Recovery actions for organizations you previously released. Most people never need these.</p>
+
+    <details class="advanced-details">
+      <summary>Restore a released organization</summary>
+      <p class="field-help">If you released an organization earlier, enter its login to preview any GCS repositories still in it (read-only), then re-claim it. Reprovisioning goes further: it <strong>deletes</strong> those repositories and starts fresh. The currently <em>active</em> organization cannot be wiped — select another organization or release it first, then re-claim and reprovision.</p>
+      
+      <div class="stack-form settings-form-tight">
+        <label for="reclaim-org-login">Organization login</label>
+        <input id="reclaim-org-login" type="text" placeholder="AshToxin">
+        <p class="field-help">The name after <code>github.com/</code> — for <code>github.com/AshToxin</code>, enter <code>AshToxin</code>.</p>
+        <div class="action-row settings-actions">
+          <button type="button" class="button button-secondary" id="discover-artifacts-btn">Discover artifacts</button>
+          <button type="button" class="button button-primary hidden" id="reclaim-org-btn">Re-claim organization</button>
+        </div>
+      </div>
+      <div id="reclaim-artifacts" class="empty-state hidden">
+        <strong>Discoverable artifacts</strong>
+        <p class="muted">GCS-related repositories found in this organization (read-only preview):</p>
+        <ul id="artifact-list"></ul>
+        <p class="field-help hidden" id="reclaim-note"></p>
+        <form method="post" action="/api/github/orgs/reprovision" class="inline-form" data-json-form="1" data-confirm="This will DELETE all GCS-related repositories and start fresh. This cannot be undone. Are you sure?">
+          <input type="hidden" name="github_org_id" id="reprovision-org-id">
+          <input type="hidden" name="github_org_login" id="reprovision-org-login">
+          <input type="hidden" name="confirm_reprovision" value="true">
+          <button class="button button-danger" type="submit">Wipe and reprovision</button>
+        </form>
+      </div>
+    </details>
+
+    <details class="advanced-details">
+      <summary>Developer API reference</summary>
+      <ul class="api-reference">
+        <li><code>GET /api/github/orgs/available?account_id=…</code></li>
+        <li><code>GET /api/github/orgs/owned</code> · <code>GET /api/github/orgs/active</code></li>
+        <li><code>POST /api/github/orgs/select</code> · <code>POST /api/github/orgs/switch</code> · <code>POST /api/github/orgs/release</code></li>
+        <li><code>GET /api/github/orgs/artifacts?github_org_login=…</code></li>
+        <li><code>POST /api/github/orgs/reclaim</code> · <code>POST /api/github/orgs/reprovision</code></li>
+      </ul>
+    </details>
+  </section>
+
+</div>
+</div>
+
+    </main>
+  </div>
+  <nav class="tab-bar" aria-label="Workspace shortcuts">
+    <a href="folders.html" >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+      <span>Files</span>
+    </a>
+    <a href="shares.html" >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+      <span>Shares</span>
+    </a>
+    <a href="settings.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>
+      <span>Settings</span>
+    </a>
+    
+    <a href="admin.html" >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V5.8Z"/><path d="m9.5 11.5 1.8 1.8 3.2-3.6"/></svg>
+      <span>Admin</span>
+    </a>
+    
+  </nav>
+  
+  
+
+  <dialog class="dialog-base" id="gcs-confirm-dialog" aria-labelledby="gcs-confirm-title">
+    <div class="dialog-form">
+      <div class="dialog-heading">
+        <h2 id="gcs-confirm-title" data-gcs-confirm-title>Confirm action</h2>
+        <p class="muted" data-gcs-confirm-message></p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-gcs-confirm-cancel>Cancel</button>
+        <button type="button" class="button button-danger" data-gcs-confirm-ok>Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog-base" id="gcs-prompt-dialog" aria-labelledby="gcs-prompt-title">
+    <form method="dialog" class="dialog-form" data-gcs-prompt-form>
+      <div class="dialog-heading">
+        <h2 id="gcs-prompt-title" data-gcs-prompt-title>Enter value</h2>
+        <p class="muted" data-gcs-prompt-message></p>
+      </div>
+      <div class="dialog-field">
+        <label for="gcs-prompt-input" data-gcs-prompt-label>Value</label>
+        <input id="gcs-prompt-input" type="text" autocomplete="off" data-gcs-prompt-input>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-gcs-prompt-cancel>Cancel</button>
+        <button type="submit" class="button button-primary" data-gcs-prompt-ok>Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="static/js/ui.js" defer></script>
+  <script src="static/js/file-list.js" defer></script>
+  <script src="static/js/upload.js" defer></script>
+  <script src="static/js/site.js" defer></script>
+  
+  <script src="static/js/settings.js" defer></script>
+  <script src="static/js/org-tenancy.js" defer></script>
+<script src="static/js/preview.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,1107 @@
+
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="GCS is a private file workspace for GitHub-backed folders, uploads, and sharing.">
+  <meta name="color-scheme" content="light dark">
+  <title>Dashboard · GCS</title>
+  <link rel="stylesheet" href="static/css/site.css">
+  <link rel="preload" href="static/fonts/space-grotesk-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="static/fonts/manrope-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="icon" type="image/svg+xml" href="static/icons/gcs-mark.svg">
+  
+  <script src="static/js/theme.js"></script>
+</head>
+<body class="app-body">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header app-header">
+    
+    <button class="nav-toggle" type="button" data-nav-toggle aria-controls="app-sidebar" aria-expanded="false" aria-label="Open navigation">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+    </button>
+    
+    <a class="brand" href="folders.html" aria-label="GCS home">
+      <img class="brand-mark-image" src="static/icons/gcs-mark.svg" alt="" width="26" height="26">
+      <span class="brand-word">GCS</span>
+    </a>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <button class="theme-toggle" type="button" data-theme-toggle aria-label="Switch colour theme" title="Switch colour theme">
+        <svg class="icon-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.5A8.5 8.5 0 0 1 9.5 4a8.5 8.5 0 1 0 10.5 10.5Z"/></svg>
+        <svg class="icon-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2.5v2M12 19.5v2M2.5 12h2M19.5 12h2M5.2 5.2l1.4 1.4M17.4 17.4l1.4 1.4M18.8 5.2l-1.4 1.4M6.6 17.4l-1.4 1.4"/></svg>
+      </button>
+      
+      <span class="account-name">demo</span>
+      
+    </nav>
+  </header>
+  
+  <div class="app-shell">
+    <aside class="app-sidebar" id="app-sidebar" data-sidebar>
+      <nav class="side-nav" aria-label="Workspace">
+        <a href="folders.html" aria-current="page">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+          Dashboard
+        </a>
+        <a href="shares.html" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+          Shares
+        </a>
+        <a href="settings.html" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>
+          Settings
+        </a>
+        
+        <a href="admin.html" >
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V5.8Z"/><path d="m9.5 11.5 1.8 1.8 3.2-3.6"/></svg>
+          Admin
+        </a>
+        
+      </nav>
+      <div class="side-foot">
+        <a class="side-link" href="privacy.html">Privacy and security</a>
+        <form method="post" action="/api/auth/logout" class="inline-form">
+          <input type="hidden" name="csrf_token" value="tok">
+          <button class="side-link" type="submit">Log out</button>
+        </form>
+      </div>
+    </aside>
+    <main class="page-shell app-page-shell" id="main-content" tabindex="-1">
+      
+
+
+
+<section class="file-folder-view" aria-label="Folder contents" data-upload-dropzone>
+  <header class="file-folder-header">
+    <p class="kicker"><span>GCS</span>Folder</p>
+    <div class="file-folder-titlebar">
+      <div class="file-folder-heading">
+        <a class="folder-back-link" href="folders.html">Folders</a>
+        <span class="folder-back-separator" aria-hidden="true">/</span>
+        <h1>Design assets</h1>
+      </div>
+      <div class="file-folder-primary">
+        <button class="button button-secondary button-sm" type="button" data-create-folder-open>
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M12 5v14M5 12h14"/></svg>
+          <span>New folder</span>
+        </button>
+        <label class="button button-primary button-sm import-button" for="upload-file">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 16V4"/><path d="m7.5 8.5 4.5-4.5 4.5 4.5"/><path d="M5 14.5v3.8A2.7 2.7 0 0 0 7.7 21h8.6a2.7 2.7 0 0 0 2.7-2.7v-3.8"/></svg>
+          <span>Import</span>
+        </label>
+        <div class="row-menu" data-row-menu>
+          <button class="button button-secondary button-sm row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="Folder actions" title="Folder actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r0" data-item-path="" data-item-name="Design assets">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share this folder
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/folders/delete" data-confirm="Delete folder 'assets' and all of its files? This cannot be undone.">
+              <input type="hidden" name="path" value="assets">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete this folder
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="file-folder-actions">
+      <label class="search-field folder-file-search" for="file-search">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="10.8" cy="10.8" r="6.8"/><path d="m16 16 4.5 4.5"/></svg>
+        <input id="file-search" type="search" placeholder="Filter files &amp; folders…" autocomplete="off" data-file-search>
+      </label>
+      <label class="sort-field" for="file-sort"><span>Sort</span>
+        <select id="file-sort" data-sort>
+          <option value="name-asc" selected>Name (A–Z)</option>
+          <option value="name-desc">Name (Z–A)</option>
+          <option value="size-desc">Largest first</option>
+          <option value="size-asc">Smallest first</option>
+        </select>
+      </label>
+      <div class="view-toggle" role="group" aria-label="Layout">
+        <button class="view-toggle-btn" type="button" data-view-toggle="list" aria-pressed="true" aria-label="List view" title="List view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M9 6h11M9 12h11M9 18h11"/><circle cx="4.5" cy="6" r="1" fill="currentColor"/><circle cx="4.5" cy="12" r="1" fill="currentColor"/><circle cx="4.5" cy="18" r="1" fill="currentColor"/></svg>
+        </button>
+        <button class="view-toggle-btn" type="button" data-view-toggle="grid" aria-pressed="false" aria-label="Grid view" title="Grid view">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>
+        </button>
+      </div>
+      <span class="toolbar-sep" aria-hidden="true"></span>
+      <label class="select-all-button button button-ghost button-sm"><input type="checkbox" data-select-all> <span>Select all</span></label>
+      <button class="button button-secondary button-sm" type="button" data-bulk-delete hidden>Delete selected</button>
+    </div>
+  </header>
+
+  <form method="post" action="/api/uploads" enctype="multipart/form-data" class="upload-form upload-form-hidden" data-upload-form data-chunk-size="8388608">
+    <input type="hidden" name="repository_id" value="r0">
+    <input type="hidden" name="directory" value="assets">
+    <input type="hidden" name="idempotency_key" value="">
+    <input id="upload-file" class="upload-input" name="file" type="file" multiple required>
+  </form>
+
+  
+  <dialog class="upload-conflict-dialog dialog-base" data-upload-conflict aria-labelledby="upload-conflict-title">
+    <div class="dialog-form">
+      <div class="dialog-heading">
+        <p class="supporting-copy">Name already taken</p>
+        <h2 id="upload-conflict-title">&ldquo;<span data-conflict-name></span>&rdquo; already exists in this folder.</h2>
+        <p class="muted">Nothing has been uploaded yet. Overwriting replaces the stored file.</p>
+      </div>
+      <div class="dialog-field" data-conflict-rename-wrap hidden>
+        <label for="upload-conflict-rename">New name</label>
+        <input id="upload-conflict-rename" type="text" autocomplete="off" maxlength="255" data-conflict-rename>
+      </div>
+      <div class="dialog-actions-stacked" data-conflict-menu>
+        <button type="button" class="button button-secondary" data-conflict-skip>Skip this file</button>
+        <button type="button" class="button button-secondary" data-conflict-overwrite>Overwrite existing</button>
+        <button type="button" class="button button-secondary" data-conflict-rename-open>Rename&hellip;</button>
+        <button type="button" class="button button-ghost" data-conflict-cancel>Cancel all uploads</button>
+      </div>
+      <div class="dialog-actions" data-conflict-rename-actions hidden>
+        <button type="button" class="button button-secondary" data-conflict-rename-back>Back</button>
+        <button type="button" class="button button-primary" data-conflict-rename-go>Upload with new name</button>
+      </div>
+    </div>
+  </dialog>
+
+  <div class="file-folder-list-heading">
+    <div>
+      <span class="file-folder-count" data-result-count>18</span>
+      <span class="file-folder-count-label">items</span>
+    </div>
+    <span class="folder-location">assets</span>
+  </div>
+
+  
+  <div class="file-list" data-file-list data-upload-dropzone data-total="40" data-has-more="true">
+    
+    <article class="file-row" data-file-row data-file-name="Exports" data-file-path="assets/Exports" data-file-type="dir" data-file-size="0">
+      <label class="file-check" aria-label="Select Exports"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="files.html">Exports</a>
+        <p class="file-meta">Folder</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Exports" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r0" data-item-path="assets/Exports" data-item-name="Exports">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-folder" data-item-path="assets/Exports" data-item-name="Exports">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-folder" data-item-path="assets/Exports" data-item-name="Exports">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/folders/delete" data-confirm="Delete folder 'assets/Exports' and all of its files? This cannot be undone.">
+              <input type="hidden" name="path" value="assets/Exports">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="Fonts" data-file-path="assets/Fonts" data-file-type="dir" data-file-size="0">
+      <label class="file-check" aria-label="Select Fonts"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="files.html">Fonts</a>
+        <p class="file-meta">Folder</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Fonts" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r0" data-item-path="assets/Fonts" data-item-name="Fonts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-folder" data-item-path="assets/Fonts" data-item-name="Fonts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-folder" data-item-path="assets/Fonts" data-item-name="Fonts">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/folders/delete" data-confirm="Delete folder 'assets/Fonts' and all of its files? This cannot be undone.">
+              <input type="hidden" name="path" value="assets/Fonts">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="Mockups" data-file-path="assets/Mockups" data-file-type="dir" data-file-size="0">
+      <label class="file-check" aria-label="Select Mockups"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="files.html">Mockups</a>
+        <p class="file-meta">Folder</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Mockups" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r0" data-item-path="assets/Mockups" data-item-name="Mockups">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-folder" data-item-path="assets/Mockups" data-item-name="Mockups">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-folder" data-item-path="assets/Mockups" data-item-name="Mockups">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/folders/delete" data-confirm="Delete folder 'assets/Mockups' and all of its files? This cannot be undone.">
+              <input type="hidden" name="path" value="assets/Mockups">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="Source files" data-file-path="assets/Source files" data-file-type="dir" data-file-size="0">
+      <label class="file-check" aria-label="Select Source files"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon folder-icon" aria-hidden="true"><img src="static/icons/gcs-folder.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="files.html">Source files</a>
+        <p class="file-meta">Folder</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="files.html">Open</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Source files" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-folder" data-item-repository="r0" data-item-path="assets/Source files" data-item-name="Source files">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-folder" data-item-path="assets/Source files" data-item-name="Source files">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-folder" data-item-path="assets/Source files" data-item-name="Source files">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/folders/delete" data-confirm="Delete folder 'assets/Source files' and all of its files? This cannot be undone.">
+              <input type="hidden" name="path" value="assets/Source files">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete folder
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="brand-guidelines.pdf" data-file-path="assets/brand-guidelines.pdf" data-file-type="file" data-file-size="119698">
+      <label class="file-check" aria-label="Select brand-guidelines.pdf"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">brand-guidelines.pdf</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for brand-guidelines.pdf" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/brand-guidelines.pdf" data-item-name="brand-guidelines.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/brand-guidelines.pdf" data-item-name="brand-guidelines.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/brand-guidelines.pdf" data-item-name="brand-guidelines.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete brand-guidelines.pdf permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/brand-guidelines.pdf">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="logo-final.svg" data-file-path="assets/logo-final.svg" data-file-type="file" data-file-size="887841">
+      <label class="file-check" aria-label="Select logo-final.svg"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">logo-final.svg</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for logo-final.svg" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/logo-final.svg" data-item-name="logo-final.svg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/logo-final.svg" data-item-name="logo-final.svg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/logo-final.svg" data-item-name="logo-final.svg">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete logo-final.svg permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/logo-final.svg">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="hero@2x.png" data-file-path="assets/hero@2x.png" data-file-type="file" data-file-size="1655984">
+      <label class="file-check" aria-label="Select hero@2x.png"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">hero@2x.png</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for hero@2x.png" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/hero@2x.png" data-item-name="hero@2x.png">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/hero@2x.png" data-item-name="hero@2x.png">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/hero@2x.png" data-item-name="hero@2x.png">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete hero@2x.png permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/hero@2x.png">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="Q3-report.xlsx" data-file-path="assets/Q3-report.xlsx" data-file-type="file" data-file-size="2424127">
+      <label class="file-check" aria-label="Select Q3-report.xlsx"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">Q3-report.xlsx</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for Q3-report.xlsx" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/Q3-report.xlsx" data-item-name="Q3-report.xlsx">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/Q3-report.xlsx" data-item-name="Q3-report.xlsx">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/Q3-report.xlsx" data-item-name="Q3-report.xlsx">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete Q3-report.xlsx permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/Q3-report.xlsx">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="notes.md" data-file-path="assets/notes.md" data-file-type="file" data-file-size="3192270">
+      <label class="file-check" aria-label="Select notes.md"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">notes.md</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for notes.md" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/notes.md" data-item-name="notes.md">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/notes.md" data-item-name="notes.md">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/notes.md" data-item-name="notes.md">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete notes.md permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/notes.md">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="video-intro.mp4" data-file-path="assets/video-intro.mp4" data-file-type="file" data-file-size="3960413">
+      <label class="file-check" aria-label="Select video-intro.mp4"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">video-intro.mp4</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for video-intro.mp4" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/video-intro.mp4" data-item-name="video-intro.mp4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/video-intro.mp4" data-item-name="video-intro.mp4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/video-intro.mp4" data-item-name="video-intro.mp4">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete video-intro.mp4 permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/video-intro.mp4">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="contract-signed.pdf" data-file-path="assets/contract-signed.pdf" data-file-type="file" data-file-size="4728556">
+      <label class="file-check" aria-label="Select contract-signed.pdf"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">contract-signed.pdf</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for contract-signed.pdf" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/contract-signed.pdf" data-item-name="contract-signed.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/contract-signed.pdf" data-item-name="contract-signed.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/contract-signed.pdf" data-item-name="contract-signed.pdf">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete contract-signed.pdf permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/contract-signed.pdf">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="archive-2025.zip" data-file-path="assets/archive-2025.zip" data-file-type="file" data-file-size="5496699">
+      <label class="file-check" aria-label="Select archive-2025.zip"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">archive-2025.zip</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for archive-2025.zip" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/archive-2025.zip" data-item-name="archive-2025.zip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/archive-2025.zip" data-item-name="archive-2025.zip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/archive-2025.zip" data-item-name="archive-2025.zip">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete archive-2025.zip permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/archive-2025.zip">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="readme.txt" data-file-path="assets/readme.txt" data-file-type="file" data-file-size="6264842">
+      <label class="file-check" aria-label="Select readme.txt"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">readme.txt</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for readme.txt" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/readme.txt" data-item-name="readme.txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/readme.txt" data-item-name="readme.txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/readme.txt" data-item-name="readme.txt">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete readme.txt permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/readme.txt">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="icons.sketch" data-file-path="assets/icons.sketch" data-file-type="file" data-file-size="7032985">
+      <label class="file-check" aria-label="Select icons.sketch"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">icons.sketch</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for icons.sketch" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/icons.sketch" data-item-name="icons.sketch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/icons.sketch" data-item-name="icons.sketch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/icons.sketch" data-item-name="icons.sketch">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete icons.sketch permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/icons.sketch">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="palette.json" data-file-path="assets/palette.json" data-file-type="file" data-file-size="7801128">
+      <label class="file-check" aria-label="Select palette.json"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">palette.json</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for palette.json" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/palette.json" data-item-name="palette.json">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/palette.json" data-item-name="palette.json">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/palette.json" data-item-name="palette.json">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete palette.json permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/palette.json">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="storyboard.key" data-file-path="assets/storyboard.key" data-file-type="file" data-file-size="8569271">
+      <label class="file-check" aria-label="Select storyboard.key"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">storyboard.key</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for storyboard.key" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/storyboard.key" data-item-name="storyboard.key">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/storyboard.key" data-item-name="storyboard.key">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/storyboard.key" data-item-name="storyboard.key">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete storyboard.key permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/storyboard.key">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="interview.m4a" data-file-path="assets/interview.m4a" data-file-type="file" data-file-size="9337414">
+      <label class="file-check" aria-label="Select interview.m4a"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">interview.m4a</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for interview.m4a" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/interview.m4a" data-item-name="interview.m4a">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/interview.m4a" data-item-name="interview.m4a">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/interview.m4a" data-item-name="interview.m4a">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete interview.m4a permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/interview.m4a">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+    <article class="file-row" data-file-row data-file-name="budget.csv" data-file-path="assets/budget.csv" data-file-type="file" data-file-size="10105557">
+      <label class="file-check" aria-label="Select budget.csv"><input type="checkbox" data-file-select><span></span></label>
+      <span class="file-type-icon" aria-hidden="true"><img src="static/icons/gcs-file.svg" alt="" width="19" height="19"></span>
+      <div class="file-main">
+        
+        <a class="file-name" href="#">budget.csv</a>
+        <p class="file-meta">File</p>
+        
+      </div>
+      <div class="file-actions">
+        
+        <a class="file-action file-action-primary" href="#">Download</a>
+        
+        <div class="row-menu" data-row-menu>
+          <button class="row-menu-trigger" type="button" data-row-menu-toggle aria-haspopup="true" aria-expanded="false" aria-label="More actions for budget.csv" title="More actions">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><circle cx="12" cy="5.5" r="1.7"/><circle cx="12" cy="12" r="1.7"/><circle cx="12" cy="18.5" r="1.7"/></svg>
+          </button>
+          <div class="row-menu-panel" data-row-menu-panel hidden role="menu">
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="share-file" data-item-repository="r0" data-item-path="assets/budget.csv" data-item-name="budget.csv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+              Share
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="rename-file" data-item-path="assets/budget.csv" data-item-name="budget.csv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 20h4l10-10a2.5 2.5 0 0 0-3.5-3.5L4.5 16.5 4 20Z"/></svg>
+              Rename
+            </button>
+            <button class="row-menu-item" type="button" role="menuitem" data-item-action="move-file" data-item-path="assets/budget.csv" data-item-name="budget.csv">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7.5A1.5 1.5 0 0 1 4.5 6h4l2 2.5h9A1.5 1.5 0 0 1 21 10v7.5A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/></svg>
+              Move
+            </button>
+            <div class="row-menu-sep" role="separator"></div>
+            
+            <form method="post" action="/api/repos/r0/files/delete" data-confirm="Delete budget.csv permanently? This removes the file from GCS storage.">
+              <input type="hidden" name="path" value="assets/budget.csv">
+              <button class="row-menu-item row-menu-item-danger" type="submit" role="menuitem">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M9.5 7V5.5A1.5 1.5 0 0 1 11 4h2a1.5 1.5 0 0 1 1.5 1.5V7M6.5 7l.8 12a1.5 1.5 0 0 0 1.5 1.4h6.4a1.5 1.5 0 0 0 1.5-1.4L17.5 7"/></svg>
+                Delete
+              </button>
+            </form>
+            
+          </div>
+        </div>
+      </div>
+    </article>
+    
+  </div>
+  <div class="load-more-row"><button class="button button-secondary" type="button" data-load-more data-total="40" data-offset="18">Load more — showing 18 of 40</button></div>
+  <div class="no-search-results" data-no-search-results hidden>No matching files or folders.</div>
+  
+
+  <aside class="upload-toast" data-upload-toast hidden aria-live="polite">
+    <div class="upload-toast-heading">
+      <span class="upload-spinner" aria-hidden="true"></span>
+      <strong data-upload-status>Uploading files…</strong>
+    </div>
+    <div class="upload-toast-track"><span data-upload-progress-bar></span></div>
+    <div class="upload-toast-details">
+      <span class="upload-toast-name" data-upload-name>Preparing file…</span>
+      <span class="upload-toast-percent" data-upload-percent>0%</span>
+      <span class="upload-toast-count" data-upload-count>0 / 1</span>
+    </div>
+    <progress class="upload-progress" data-upload-progress max="100" value="0" hidden></progress>
+  </aside>
+</section>
+
+
+
+<dialog class="create-folder-dialog dialog-base" data-create-folder-dialog aria-labelledby="create-folder-title">
+  <form method="post" action="/api/folders" class="dialog-form">
+    <input type="hidden" name="csrf_token" value="tok">
+    <div class="dialog-heading">
+      <p class="supporting-copy">New folder</p>
+      <h2 id="create-folder-title">Create a new folder</h2>
+      <p class="muted">Give your private file folder a name.</p>
+    </div>
+    <div class="dialog-field">
+      <label for="create-folder-name">Folder name</label>
+      <input id="create-folder-name" name="name" type="text" placeholder="My files" maxlength="200" autocomplete="off" required>
+      
+      <input type="hidden" name="repository_id" value="r0">
+      <input type="hidden" name="parent_directory" value="assets">
+      
+      <input type="hidden" name="description" value="">
+    </div>
+    <div class="dialog-actions">
+      <button type="button" class="button button-secondary" data-create-folder-cancel>Cancel</button>
+      <button type="submit" class="button button-primary">Create folder</button>
+    </div>
+  </form>
+</dialog>
+
+
+    </main>
+  </div>
+  <nav class="tab-bar" aria-label="Workspace shortcuts">
+    <a href="folders.html" aria-current="page">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7a2 2 0 0 1 2-2h4l2 2.5h8a2 2 0 0 1 2 2V17a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2Z"/></svg>
+      <span>Files</span>
+    </a>
+    <a href="shares.html" >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="17.5" cy="6" r="2.5"/><circle cx="6.5" cy="12" r="2.5"/><circle cx="17.5" cy="18" r="2.5"/><path d="m8.8 10.8 6.4-3.4M8.8 13.2l6.4 3.4"/></svg>
+      <span>Shares</span>
+    </a>
+    <a href="settings.html" >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" aria-hidden="true"><path d="M4 8h9M17 8h3M4 16h3M11 16h9"/><circle cx="15" cy="8" r="2"/><circle cx="9" cy="16" r="2"/></svg>
+      <span>Settings</span>
+    </a>
+    
+    <a href="admin.html" >
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 5 5.8v5.4c0 4.3 2.9 7.4 7 9 4.1-1.6 7-4.7 7-9V5.8Z"/><path d="m9.5 11.5 1.8 1.8 3.2-3.6"/></svg>
+      <span>Admin</span>
+    </a>
+    
+  </nav>
+  
+  
+
+  <dialog class="dialog-base" id="gcs-confirm-dialog" aria-labelledby="gcs-confirm-title">
+    <div class="dialog-form">
+      <div class="dialog-heading">
+        <h2 id="gcs-confirm-title" data-gcs-confirm-title>Confirm action</h2>
+        <p class="muted" data-gcs-confirm-message></p>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-gcs-confirm-cancel>Cancel</button>
+        <button type="button" class="button button-danger" data-gcs-confirm-ok>Confirm</button>
+      </div>
+    </div>
+  </dialog>
+
+  <dialog class="dialog-base" id="gcs-prompt-dialog" aria-labelledby="gcs-prompt-title">
+    <form method="dialog" class="dialog-form" data-gcs-prompt-form>
+      <div class="dialog-heading">
+        <h2 id="gcs-prompt-title" data-gcs-prompt-title>Enter value</h2>
+        <p class="muted" data-gcs-prompt-message></p>
+      </div>
+      <div class="dialog-field">
+        <label for="gcs-prompt-input" data-gcs-prompt-label>Value</label>
+        <input id="gcs-prompt-input" type="text" autocomplete="off" data-gcs-prompt-input>
+      </div>
+      <div class="dialog-actions">
+        <button type="button" class="button button-secondary" data-gcs-prompt-cancel>Cancel</button>
+        <button type="submit" class="button button-primary" data-gcs-prompt-ok>Continue</button>
+      </div>
+    </form>
+  </dialog>
+
+  <script src="static/js/ui.js" defer></script>
+  <script src="static/js/file-list.js" defer></script>
+  <script src="static/js/upload.js" defer></script>
+  <script src="static/js/site.js" defer></script>
+  
+  
+  
+<script src="static/js/preview.js" defer></script>
+</body>
+</html>

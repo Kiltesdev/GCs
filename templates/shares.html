@@ -1,0 +1,20 @@
+{{define "shares"}}
+<section class="share-page" aria-labelledby="shares-title">
+  <header class="share-page-heading">
+    <div>
+      <p class="kicker"><span>GCS</span>Sharing</p>
+      <h1 id="shares-title">Shared items</h1>
+      <p class="muted">Active HTTP-only links. Expired and revoked links are removed automatically.</p>
+    </div>
+    <div class="share-page-actions">
+      <button class="button button-secondary button-sm" type="button" data-share-refresh>Refresh</button>
+      <a class="button button-primary button-sm" href="/dashboard">Back to files</a>
+    </div>
+  </header>
+  <section class="card share-manager share-manager-page" data-share-manager aria-labelledby="share-manager-title">
+    <h2 id="share-manager-title" class="visually-hidden">Active public links</h2>
+    <p class="muted" data-share-empty>No active public links.</p>
+    <div class="share-manager-list" data-share-list hidden></div>
+  </section>
+</section>
+{{end}}
